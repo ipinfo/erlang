@@ -81,6 +81,7 @@ details_test(Config) ->
     ?assertEqual(false, maps:get(is_mobile, Details)),
     ?assertEqual(false, maps:get(is_satellite, Details)),
     ?assertEqual(#{
+        provider => null,
         proxy => false,
         relay => false,
         service => <<>>,
