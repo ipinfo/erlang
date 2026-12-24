@@ -374,6 +374,29 @@ io:format(IP). %% 8.8.8.8
 io:format(City). %% Mountain View
 ```
 
+## Max API
+
+The library also supports the [Max API](https://ipinfo.io/developers/max-api), which provides all the Plus data plus residential proxy detection in the `anonymous` object. Authentication with your token is required.
+
+`is_res_proxy` is always present. `last_seen` and `percent_days_seen` are not present in every response. The top-level `is_anonymous` is `true` when the IP is a residential proxy too.
+
+```erlang
+Token = <<"TOKEN">>.
+{ok, IpInfoMax} = ipinfo_max:create(Token).
+{ok, #{
+    ip := IP,
+    anonymous := #{
+        is_res_proxy := IsResProxy
+    } = Anonymous
+} } = ipinfo_max:details(IpInfoMax, <<"102.214.45.113">>).
+LastSeen = maps:get(last_seen, Anonymous, undefined).
+PercentDaysSeen = maps:get(percent_days_seen, Anonymous, undefined).
+io:format(IP). %% 102.214.45.113
+io:format("~p~n", [IsResProxy]). %% true
+io:format(LastSeen). %% 2026-08-21
+io:format("~p~n", [PercentDaysSeen]). %% 100
+```
+
 ## Residential Proxy API
 
 The library also supports the [Residential Proxy API](https://ipinfo.io/developers/residential-proxy-api), which allows you to check if an IP address is a residential proxy. Authentication with your token is required.
